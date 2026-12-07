@@ -757,7 +757,8 @@
           <div class="info-icone">📞</div>
           <div class="info-texte">
             <h3>Téléphone</h3>
-            <a href="tel:+32492850018">+32 492 85 00 18</a>
+                      <!-- Ligne fixe de la boutique (numéro principal depuis décembre 2026) -->
+          <a href="tel:+3243789038">04 378 90 38</a>
           </div>
         </div>
 
@@ -778,11 +779,16 @@
           <div class="info-icone">💬</div>
           <div class="info-texte">
             <h3>WhatsApp</h3>
-            <!--
-            wa.me = lien direct WhatsApp
-            Remplace 32000000000 par ton vrai numéro WhatsApp
+              <!--
+            wa.me = lien direct WhatsApp vers le GSM de la boutique (0492 85 00 18)
+            target="_blank" = s'ouvre dans un nouvel onglet
+            rel="noopener noreferrer" = WhatsApp ne peut pas agir sur l'onglet du site (sécurité)
           -->
-            <a href="https://wa.me/32492850018" target="_blank">
+          <a
+            href="https://wa.me/32492850018"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
               Envoyer un message WhatsApp
             </a>
           </div>
@@ -880,7 +886,7 @@
               type="tel"
               id="telephone"
               name="telephone"
-              placeholder="+32 492 85 00 18"
+              placeholder="+32 XXX XX XX XX"
               autocomplete="tel"
             />
           </div>
