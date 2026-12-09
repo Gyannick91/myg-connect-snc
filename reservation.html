@@ -6,7 +6,7 @@
     <title>Réserver — MYG Connect SNC</title>
     <meta
       name="description"
-      content="Réservez votre session cybercafé ou un produit chez MYG Connect SNC à Gosselies."
+           content="Réservez un produit ou votre session cybercafé chez MYG Connect, Rue Paradis 86 B à Liège, près de la gare des Guillemins."
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link
@@ -659,6 +659,38 @@
           text-align: center;
         }
       }
+
+    /* ===== Calendrier vivant (remplace l'émoji 📆 qui affichait "JUL 17") ===== */
+    .calendrier-live {
+      width: 110px;
+      border: 2px solid var(--or, #c9a24d); /* doré du site (variable --or), sinon ce doré par défaut */
+      border-radius: 12px;                  /* coins arrondis */
+      overflow: hidden;                     /* le bandeau doré suit aussi les coins */
+      text-align: center;
+      background: #0d1b2e;                  /* fond bleu marine */
+    }
+    .calendrier-mois {
+      display: block;                       /* une ligne à lui tout seul */
+      background: var(--or, #c9a24d);       /* bandeau doré en haut */
+      color: #0d1b2e;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 4px 0;
+    }
+    .calendrier-jour {
+      display: block;
+      color: #ffffff;
+      font-size: 2.6rem;                    /* grand chiffre du jour */
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .calendrier-heure {
+      display: block;
+      color: var(--or, #c9a24d);            /* heure en doré */
+      font-size: 0.95rem;
+      padding-bottom: 6px;
+    }
     </style>
   </head>
 
@@ -689,7 +721,7 @@
     <!-- Header -->
     <header>
       <a href="index.html" class="header-logo">
-        <img src="images/logo/logo-myg-connect.svg" alt="MYG Connect SNC" />
+        <img src="images/logo/logo-myg.png" alt="MYG Connect SNC" />
       </a>
       <button
         class="hamburger"
@@ -722,7 +754,14 @@
    ============================================================ -->
     <div class="page-hero">
       <div class="page-hero-inner">
-        <div class="page-hero-icone">📅</div>
+                    <!-- Calendrier vivant : mois, jour et heure de Bruxelles, remplis par js/date-du-jour.js -->
+            <div class="page-hero-icone">
+              <div class="calendrier-live" aria-label="Date du jour">
+                <span class="calendrier-mois" id="cal-mois">---</span>   <!-- ex. DÉC -->
+                <span class="calendrier-jour" id="cal-jour">--</span>    <!-- ex. 9 -->
+                <span class="calendrier-heure" id="cal-heure">--:--</span> <!-- ex. 22:41 -->
+              </div>
+            </div>
         <div class="page-hero-texte">
           <h1>Réserver</h1>
           <div class="page-hero-separateur"></div>
@@ -868,7 +907,7 @@
           </div>
 
           <button class="btn-reserver" onclick="reserverCybercafe()">
-            📅 Confirmer la réservation
+            ✅ Confirmer la réservation
           </button>
         </div>
 
@@ -888,17 +927,20 @@
           <div class="info-carte">
             <h3>⏰ Horaires</h3>
             <p>
-              Lundi — Vendredi : 9h — 20h<br />
-              Samedi : 10h — 18h<br />
-              Dimanche : Fermé
+                            Lundi – Vendredi : 9h – 19h<br />
+                            Samedi : 10h – 17h<br />
+                            Dimanche : Fermé
             </p>
           </div>
           <div class="info-carte">
             <h3>📍 Adresse</h3>
             <p>
+                           <!-- Adresse de la boutique (même écriture que sur la fiche Google) -->
               MYG Connect SNC<br />
-              Gosselies, Belgique<br />
-              <a href="contact.html">Voir sur la carte →</a>
+              Rue Paradis 86 B, boîte 1<br />
+              4000 Liège, Belgique<br />
+              <!-- Le lien ouvre l'itinéraire dans Google Maps (nouvel onglet) -->
+              <a href="https://www.google.com/maps/search/?api=1&query=MYG+Connect+Rue+Paradis+86B+4000+Li%C3%A8ge" target="_blank" rel="noopener">Voir sur la carte →</a>
             </p>
           </div>
           <div class="info-carte">
@@ -987,7 +1029,7 @@
           </div>
 
           <button class="btn-reserver" onclick="reserverProduit()">
-            📦 Confirmer la réservation
+            ✅ Confirmer la réservation
           </button>
         </div>
 
@@ -1165,5 +1207,7 @@
       document.getElementById("cyber-date").min = aujourd;
       document.getElementById("prod-date").min = aujourd;
     </script>
+        <!-- Calendrier automatique (date et heure de Bruxelles) -->
+    <script src="js/date-du-jour.js"></script>
   </body>
 </html>
