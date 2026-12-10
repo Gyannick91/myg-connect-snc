@@ -1,0 +1,31 @@
+/* =========================================================
+   commun.css : styles partagés par TOUTES les pages du site
+   (chargé dans chaque page, juste avant </head>)
+   ========================================================= */
+
+/* --- Logo de l'en-tête : éclair + nom "MYG Connect" à côté --- */
+.header-logo {
+  display: flex;          /* place l'image et le texte côte à côte */
+  align-items: center;    /* centre-les verticalement */
+  gap: 12px;              /* espace entre l'éclair et le nom */
+  text-decoration: none;  /* pas de soulignement */
+}
+
+/* ::after ajoute un "faux élément" APRÈS le contenu du lien.
+   Avantage : on écrit le nom UNE fois ici, au lieu de modifier 36 pages. */
+.header-logo::after {
+  content: "MYG Connect";
+  color: var(--or, #c9a24d);   /* l'or du site (ou #c9a24d par défaut) */
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;      /* lettres espacées, comme sur les cartes */
+  text-transform: uppercase;   /* MYG CONNECT en majuscules */
+  white-space: nowrap;         /* ne jamais couper le nom en deux lignes */
+}
+
+/* Sur petit écran (téléphone) : nom un peu plus petit */
+@media (max-width: 600px) {
+  .header-logo::after {
+    font-size: 0.85rem;
+  }
+}
