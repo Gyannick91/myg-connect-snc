@@ -29,3 +29,12 @@
     font-size: 0.85rem;
   }
 }
+/* --- En-tête 100 % opaque ---
+   Avant : rgba(10, 22, 40, 0.95) = 95 % opaque, donc le texte
+   qui défile dessous transparaissait légèrement.
+   Maintenant : même bleu nuit, mais totalement opaque.
+   commun.css est chargé APRÈS le <style> de chaque page,
+   donc cette règle remplace l'ancienne sur les 37 pages. */
+header {
+  background-color: var(--bleu-nuit, #0a1628);
+}
