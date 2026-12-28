@@ -38,3 +38,20 @@
 header {
   background-color: var(--bleu-nuit, #0a1628);
 }
+/* --- Étiquette "Bientôt disponible" ---
+   Utilisation dans le HTML : <span class="bientot">Bientôt disponible</span>
+   À retirer simplement du HTML le jour où le service est ouvert. */
+.bientot {
+  display: inline-block;          /* se comporte comme un petit badge */
+  margin-left: 8px;               /* espace avec le texte avant */
+  padding: 2px 8px;
+  font-size: 0.7em;               /* plus petit que le texte autour */
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;      /* BIENTÔT DISPONIBLE */
+  color: var(--bleu-nuit, #0a1628);
+  background-color: var(--or, #c9a84c);  /* fond doré du site */
+  border-radius: 20px;            /* forme de pilule */
+  vertical-align: middle;
+  white-space: nowrap;            /* jamais coupé en deux lignes */
+}
