@@ -1282,13 +1282,19 @@
        S'ouvre automatiquement après 2 secondes
        Ne se réaffiche pas pendant la même session
        ============================================================ */
+             /* ===== INTERRUPTEUR DE LA PROMO =====
+         false = popup désactivée (aucune promo en cours)
+         true  = popup affichée 2 secondes après l'arrivée sur la page
+         Pour une nouvelle promo : change les textes "MODIFIER PROMO"
+         (vers la ligne 721), puis remets true ici. */
+      const PROMO_ACTIVE = false;
       setTimeout(function () {
         /*
         sessionStorage = mémoire temporaire du navigateur
         Effacée quand l'utilisateur ferme son navigateur
         Si "popup-vue" existe → popup déjà vue → on n'affiche pas
       */
-        if (!sessionStorage.getItem("popup-vue")) {
+               if (PROMO_ACTIVE && !sessionStorage.getItem("popup-vue")) {
           document.getElementById("popup-promo").classList.add("active");
         }
       }, 2000); /* 2000 = 2 secondes d'attente */
